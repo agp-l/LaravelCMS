@@ -89,14 +89,14 @@
             @foreach ($images as $image)
                 @foreach ($image->media as $media)
                     @php
-                        $relativeUrl = parse_url($media->getFullUrl(), PHP_URL_PATH);
+                        $relativeUrl = parse_url($media->getUrl(), PHP_URL_PATH);
                     @endphp
         
                     <div class="col">
                         <div class="card h-100 border-0 shadow rounded-1">
                             <div class="image-hover-wrapper position-relative">
                                 <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal-{{ $media->id }}">
-                                    <img src="{{ $media->getUrl('thumb') ?? $media->getFullUrl() }}"
+                                    <img src="{{ $media->getAvailableUrl(['thumb']) }}"
                                         alt="{{ $image->title }}"
                                         class="card-img-top img-fluid rounded-1" style="border-radius: 0.1rem;">
                                     <div class="overlay">
@@ -141,11 +141,11 @@
                                 </div>
         
                                 <div class="d-flex flex-wrap gap-2">
-                                    <a href="{{ $media->getFullUrl() }}" target="_blank" class="btn btn-sm btn-primary">
+                                    <a href="{{ $media->getUrl() }}" target="_blank" class="btn btn-sm btn-primary">
                                         <i class="bi bi-eye"></i> Zobrazit
                                     </a>
         
-                                    <a href="{{ $media->getUrl('thumb') ?? $media->getFullUrl() }}" target="_blank"
+                                    <a href="{{ $media->getAvailableUrl(['thumb']) }}" target="_blank"
                                         class="btn btn-sm btn-outline-info">
                                         <i class="bi bi-image"></i> Miniatura
                                     </a>
@@ -167,7 +167,7 @@
                             <div class="modal-dialog modal-dialog-centered modal-xl">
                                 <div class="modal-content bg-transparent border-0">
                                     <div class="modal-body p-0 text-center">
-                                        <img src="{{ $media->getFullUrl() }}" class="img-fluid rounded shadow" alt="">
+                                        <img src="{{ $media->getUrl() }}" class="img-fluid rounded shadow" alt="">
                                     </div>
                                 </div>
                             </div>
