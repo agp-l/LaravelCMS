@@ -18,7 +18,7 @@
                             
                             <div class="position-relative bg-light" style="cursor: pointer;" data-bs-toggle="modal" data-bs-target="#imageModal-{{ $media->id }}">
                                 
-                                <img src="{{ $media->getUrl('thumb') }}" alt="{{ $image->title ?? 'Obrázek galerie' }}" class="img-fluid w-100" style="height: 300px; object-fit: cover;">
+                                <img src="{{ $media->getAvailableUrl(['thumb']) }}" alt="{{ $image->title ?? 'Obrázek galerie' }}" class="img-fluid w-100" style="height: 300px; object-fit: cover;">
                                 
                                 <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 opacity-0 hover-overlay transition">
                                     <i class="fa-solid fa-magnifying-glass text-white fs-1"></i>
@@ -33,7 +33,7 @@
                                         </div>
                                         
                                         <div class="modal-body p-0 text-center">
-                                            <img src="{{ $media->getFullUrl() }}" class="img-fluid rounded-4 shadow-lg" alt="{{ $image->title ?? 'Obrázek v plné velikosti' }}">
+                                            <img src="{{ $media->getUrl() }}" class="img-fluid rounded-4 shadow-lg" alt="{{ $image->title ?? 'Obrázek v plné velikosti' }}">
                                         </div>
                                     </div>
                                 </div>
